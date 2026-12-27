@@ -31,6 +31,20 @@ ul {
     height: 20rem;
 }
 
+@media (max-width: 767.98px) {
+    .thumb-img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .thumb-img img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+}
+
 #blurBackground {
     position:fixed;
     z-index:-2;
@@ -62,8 +76,8 @@ a:link, a:visited {
 }
 
 .lightbox .ratio {
-    height: min(54vw, 56.25rem, calc(100vh - 4rem));
-    height: min(54vw, 56.25rem, calc(100dvh - 4rem));
+    height: min(56.25rem, calc(100vh - 4rem));
+    height: min(56.25rem, calc(100dvh - 4rem));
 }
 
 .lightbox .ratio::before {
