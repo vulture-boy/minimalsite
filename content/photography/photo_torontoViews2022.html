@@ -39,38 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2022_toronto/danforth_toronto.jpg" data-toggle="lightbox" data-caption="Danforth and Greenwood" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/danforth_toronto.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_toronto/suburb_toronto.jpg" data-toggle="lightbox" data-caption="Suburban Tree" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/suburb_toronto.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_toronto/underpass_toronto.jpg" data-toggle="lightbox" data-caption="Gardiner Underpass" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/underpass_toronto.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_toronto/glaze_toronto.jpg" data-toggle="lightbox" data-caption="Downtown Glazing" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/glaze_toronto.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_toronto/fog_toronto_1.jpg" data-toggle="lightbox" data-caption="Greenwood Fog 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/fog_toronto_1.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_toronto/fog_toronto_2.jpg" data-toggle="lightbox" data-caption="Greenwood Fog 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/fog_toronto_2.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_toronto/sunset_cream_toronto.jpg" data-toggle="lightbox" data-caption="Sunset Cream" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/sunset_cream_toronto.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_toronto/trainyards_toronto.jpg" data-toggle="lightbox" data-caption="Greenwood Trainyards" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_toronto/trainyards_toronto.jpg" class="img-fluid"></div>
-          </a>
-
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -85,5 +57,25 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2022_toronto/";
+    const imageFiles = [
+      { src: "danforth_toronto.jpg", caption: "Danforth and Greenwood" },
+      { src: "suburb_toronto.jpg", caption: "Suburban Tree" },
+      { src: "underpass_toronto.jpg", caption: "Gardiner Underpass" },
+      { src: "glaze_toronto.jpg", caption: "Downtown Glazing" },
+      { src: "fog_toronto_1.jpg", caption: "Greenwood Fog 1" },
+      { src: "fog_toronto_2.jpg", caption: "Greenwood Fog 2" },
+      { src: "sunset_cream_toronto.jpg", caption: "Sunset Cream" },
+      { src: "trainyards_toronto.jpg", caption: "Greenwood Trainyards" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

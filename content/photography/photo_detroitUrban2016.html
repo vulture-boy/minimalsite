@@ -39,65 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2016_detroit_urban/als_jewelry_loans.jpg" data-toggle="lightbox" data-caption="Al's Jewelry & Loans" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/als_jewelry_loans.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/corktown_tavern.jpg" data-toggle="lightbox" data-caption="Corktown Tavern" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/corktown_tavern.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/detroit_castle.jpg" data-toggle="lightbox" data-caption="Grand Army of the Republic Building" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/detroit_castle.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/fire_clowns.jpg" data-toggle="lightbox" data-caption="Fire Dept. Clowns" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/fire_clowns.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/fox_theatre.jpg" data-toggle="lightbox" data-caption="Fox Theatre" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/fox_theatre.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/gaslight_apple.jpg" data-toggle="lightbox" data-caption="Nick's Gaslight Room" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/gaslight_apple.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/GM_ext.jpg" data-toggle="lightbox" data-caption="Detroit Renaissance Center, exterior" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/GM_ext.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/GM_int.jpg" data-toggle="lightbox" data-caption="Detroit Renaissance Center, interior" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/GM_int.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/green_trucks.jpg" data-toggle="lightbox" data-caption="trucks and lawn" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/green_trucks.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/marathon_linen.jpg" data-toggle="lightbox" data-caption="Marathon Linen Supply Co." data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/marathon_linen.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/modern_western.jpg" data-toggle="lightbox" data-caption="outside town, painted brown" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/modern_western.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/ped_overpass.jpg" data-toggle="lightbox" data-caption="pedestrian overpass" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/ped_overpass.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/pink_and_frilly_home.jpg" data-toggle="lightbox" data-caption="decorative homes" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/pink_and_frilly_home.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/simple_steelbarb.jpg" data-toggle="lightbox" data-caption="steel barbs" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/simple_steelbarb.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/sunset_lights.jpg" data-toggle="lightbox" data-caption="sunset on traffic lights" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/sunset_lights.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/three_faces.jpg" data-toggle="lightbox" data-caption="three faces" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/three_faces.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_detroit_urban/triangle_alley.jpg" data-toggle="lightbox" data-caption="pocket alley" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_detroit_urban/triangle_alley.jpg" class="img-fluid"></div>
-          </a>
-
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -112,5 +57,34 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2016_detroit_urban/";
+    const imageFiles = [
+      { src: "als_jewelry_loans.jpg", caption: "Al's Jewelry & Loans" },
+      { src: "corktown_tavern.jpg", caption: "Corktown Tavern" },
+      { src: "detroit_castle.jpg", caption: "Grand Army of the Republic Building" },
+      { src: "fire_clowns.jpg", caption: "Fire Dept. Clowns" },
+      { src: "fox_theatre.jpg", caption: "Fox Theatre" },
+      { src: "gaslight_apple.jpg", caption: "Nick's Gaslight Room" },
+      { src: "GM_ext.jpg", caption: "Detroit Renaissance Center, exterior" },
+      { src: "GM_int.jpg", caption: "Detroit Renaissance Center, interior" },
+      { src: "green_trucks.jpg", caption: "trucks and lawn" },
+      { src: "marathon_linen.jpg", caption: "Marathon Linen Supply Co." },
+      { src: "modern_western.jpg", caption: "outside town, painted brown" },
+      { src: "ped_overpass.jpg", caption: "pedestrian overpass" },
+      { src: "pink_and_frilly_home.jpg", caption: "decorative homes" },
+      { src: "simple_steelbarb.jpg", caption: "steel barbs" },
+      { src: "sunset_lights.jpg", caption: "sunset on traffic lights" },
+      { src: "three_faces.jpg", caption: "three faces" },
+      { src: "triangle_alley.jpg", caption: "pocket alley" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

@@ -39,54 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-
-          <a href="/images/photog/2025_toronto_snowstorm/intersection.jpg" data-toggle="lightbox" data-caption="scanning the intersection" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/intersection.jpg" class="img-fluid"></div>
-          </a>   
-          <a href="/images/photog/2025_toronto_snowstorm/paramedic.jpg" data-toggle="lightbox" data-caption="paramedic / hermetic" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/paramedic.jpg" class="img-fluid"></div>
-          </a>   
-          <a href="/images/photog/2025_toronto_snowstorm/phonecall.jpg" data-toggle="lightbox" data-caption="I am going to be late getting home (order takeout)" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/phonecall.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2025_toronto_snowstorm/crossing.jpg" data-toggle="lightbox" data-caption="crossing the snowbank" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/crossing.jpg" class="img-fluid"></div>
-          </a>  
-          <a href="/images/photog/2025_toronto_snowstorm/scaffold.jpg" data-toggle="lightbox" data-caption="scaffold gallery" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/scaffold.jpg" class="img-fluid"></div>
-          </a>  
-          <a href="/images/photog/2025_toronto_snowstorm/humid.jpg" data-toggle="lightbox" data-caption="climate control" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/humid.jpg" class="img-fluid"></div>
-          </a> 
-          <a href="/images/photog/2025_toronto_snowstorm/gingerpho.jpg" data-toggle="lightbox" data-caption="Ginger Pho on Queen" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/gingerpho.jpg" class="img-fluid"></div>
-          </a>   
-          <a href="/images/photog/2025_toronto_snowstorm/chickqueen.jpg" data-toggle="lightbox" data-caption="ChickQueen & Blind Tiger Tattoos" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/chickqueen.jpg" class="img-fluid"></div>
-          </a>      
-          <a href="/images/photog/2025_toronto_snowstorm/luckymoose.jpg" data-toggle="lightbox" data-caption="closing time at Lucky Moose" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/luckymoose.jpg" class="img-fluid"></div>
-          </a>  
-          <a href="/images/photog/2025_toronto_snowstorm/chinabusiness.jpg" data-toggle="lightbox" data-caption="businesses in chinatown" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/chinabusiness.jpg" class="img-fluid"></div>
-          </a>  
-          <a href="/images/photog/2025_toronto_snowstorm/cigarette.jpg" data-toggle="lightbox" data-caption="lighting a cigarette" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/cigarette.jpg" class="img-fluid"></div>
-          </a>    
-          <a href="/images/photog/2025_toronto_snowstorm/spadinareplacementbus.jpg" data-toggle="lightbox" data-caption="Spadina replacement bus" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/spadinareplacementbus.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2025_toronto_snowstorm/streetcar.jpg" data-toggle="lightbox" data-caption="streetcars on Queen" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2025_toronto_snowstorm/streetcar.jpg" class="img-fluid"></div>
-          </a>
-          
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -101,5 +57,30 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2025_toronto_snowstorm/";
+    const imageFiles = [
+      { src: "intersection.jpg", caption: "scanning the intersection" },
+      { src: "paramedic.jpg", caption: "paramedic / hermetic" },
+      { src: "phonecall.jpg", caption: "I am going to be late getting home (order takeout)" },
+      { src: "crossing.jpg", caption: "crossing the snowbank" },
+      { src: "scaffold.jpg", caption: "scaffold gallery" },
+      { src: "humid.jpg", caption: "climate control" },
+      { src: "gingerpho.jpg", caption: "Ginger Pho on Queen" },
+      { src: "chickqueen.jpg", caption: "ChickQueen & Blind Tiger Tattoos" },
+      { src: "luckymoose.jpg", caption: "closing time at Lucky Moose" },
+      { src: "chinabusiness.jpg", caption: "businesses in chinatown" },
+      { src: "cigarette.jpg", caption: "lighting a cigarette" },
+      { src: "spadinareplacementbus.jpg", caption: "Spadina replacement bus" },
+      { src: "streetcar.jpg", caption: "streetcars on Queen" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

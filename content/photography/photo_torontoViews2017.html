@@ -39,41 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2017_toronto/portlands_flood.jpg" data-toggle="lightbox" data-caption="Portlands - Flood Basin" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/portlands_flood.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/portlands_generating.jpg" data-toggle="lightbox" data-caption="Portlands - Generating Facility Device" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/portlands_generating.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/portlands_office.jpg" data-toggle="lightbox" data-caption="Portlands - Office Building" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/portlands_office.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/mothersjays_warmup.jpg" data-toggle="lightbox" data-caption="Mother's Day Jays - Warmup" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/mothersjays_warmup.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/mothersjays_maintenance.jpg" data-toggle="lightbox" data-caption="Mother's Day Jays - Maintenance" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/mothersjays_maintenance.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/mothersjays_cn.jpg" data-toggle="lightbox" data-caption="Mother's Day Jays - CN Tower from the Dome" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/mothersjays_cn.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/mothersjays_batter.jpg" data-toggle="lightbox" data-caption="Mother's Day Jays - At Bat" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/mothersjays_batter.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/pigeons.jpg" data-toggle="lightbox" data-caption="Dufferin - Pigeons" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/pigeons.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_toronto/sugar_factory_interior.jpg" data-toggle="lightbox" data-caption="Red Path Sugar Factory - Interior" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_toronto/sugar_factory_interior.jpg" class="img-fluid"></div>
-          </a>
-
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -88,5 +57,26 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2017_toronto/";
+    const imageFiles = [
+      { src: "portlands_flood.jpg", caption: "Portlands - Flood Basin" },
+      { src: "portlands_generating.jpg", caption: "Portlands - Generating Facility Device" },
+      { src: "portlands_office.jpg", caption: "Portlands - Office Building" },
+      { src: "mothersjays_warmup.jpg", caption: "Mother's Day Jays - Warmup" },
+      { src: "mothersjays_maintenance.jpg", caption: "Mother's Day Jays - Maintenance" },
+      { src: "mothersjays_cn.jpg", caption: "Mother's Day Jays - CN Tower from the Dome" },
+      { src: "mothersjays_batter.jpg", caption: "Mother's Day Jays - At Bat" },
+      { src: "pigeons.jpg", caption: "Dufferin - Pigeons" },
+      { src: "sugar_factory_interior.jpg", caption: "Red Path Sugar Factory - Interior" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

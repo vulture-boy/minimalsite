@@ -42,64 +42,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-
-          <a href="/images/photog/2024_fossil_hill/dog_2.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Dog On Trail" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/dog_2.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/rock_shelf_1.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Rock Shelf 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/rock_shelf_1.jpg" class="img-fluid"></div>
-          </a>
-          
-          <a href="/images/photog/2024_fossil_hill/dog_1.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Dog Under Escarpment" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/dog_1.jpg" class="img-fluid"></div>
-          </a>
-          
-          <a href="/images/photog/2024_fossil_hill/common_powderhorn.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Common Powderhorn Lichen" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/common_powderhorn.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/haircap_moss.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Haircap Moss" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/haircap_moss.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/trumpet_lichen_1.jpg" data-toggle="lightbox" data-caption="Manitoulin Island - Trumpet Lichen 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/trumpet_lichen_1.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/trumpet_lichen_2.jpg" data-toggle="lightbox" data-caption="Manitoulin Island - Trumpet Lichen 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/trumpet_lichen_2.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/trumpet_lichen_3.jpg" data-toggle="lightbox" data-caption="Manitoulin Island - Trumpet Lichen 3" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/trumpet_lichen_3.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2024_fossil_hill/abandoned_truck_1.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Abandoned Truck 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/abandoned_truck_1.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/abandoned_truck_2.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Abandoned Truck 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/abandoned_truck_2.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2024_fossil_hill/sandhill_crane_1.jpg" data-toggle="lightbox" data-caption="Manitoulin Island - Sandhill Cranes 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/sandhill_crane_1.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/sandhill_crane_2.jpg" data-toggle="lightbox" data-caption="Manitoulin Island - Sandhill Cranes 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/sandhill_crane_2.jpg" class="img-fluid"></div>
-          </a>
-          
-
-          <a href="/images/photog/2024_fossil_hill/rock_shelf_2.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Rock Shelf 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/rock_shelf_2.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_fossil_hill/hill_lookout.jpg" data-toggle="lightbox" data-caption="Fossil Hill - Hill Lookout" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_fossil_hill/hill_lookout.jpg" class="img-fluid"></div>
-          </a>
-         
-
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -114,5 +60,31 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2024_fossil_hill/";
+    const imageFiles = [
+      { src: "dog_2.jpg", caption: "Fossil Hill - Dog On Trail" },
+      { src: "rock_shelf_1.jpg", caption: "Fossil Hill - Rock Shelf 1" },
+      { src: "dog_1.jpg", caption: "Fossil Hill - Dog Under Escarpment" },
+      { src: "common_powderhorn.jpg", caption: "Fossil Hill - Common Powderhorn Lichen" },
+      { src: "haircap_moss.jpg", caption: "Fossil Hill - Haircap Moss" },
+      { src: "trumpet_lichen_1.jpg", caption: "Manitoulin Island - Trumpet Lichen 1" },
+      { src: "trumpet_lichen_2.jpg", caption: "Manitoulin Island - Trumpet Lichen 2" },
+      { src: "trumpet_lichen_3.jpg", caption: "Manitoulin Island - Trumpet Lichen 3" },
+      { src: "abandoned_truck_1.jpg", caption: "Fossil Hill - Abandoned Truck 1" },
+      { src: "abandoned_truck_2.jpg", caption: "Fossil Hill - Abandoned Truck 2" },
+      { src: "sandhill_crane_1.jpg", caption: "Manitoulin Island - Sandhill Cranes 1" },
+      { src: "sandhill_crane_2.jpg", caption: "Manitoulin Island - Sandhill Cranes 2" },
+      { src: "rock_shelf_2.jpg", caption: "Fossil Hill - Rock Shelf 2" },
+      { src: "hill_lookout.jpg", caption: "Fossil Hill - Hill Lookout" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

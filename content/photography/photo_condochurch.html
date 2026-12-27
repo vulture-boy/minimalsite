@@ -39,62 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2017_church_condos/interior_brick.jpg" data-toggle="lightbox" data-caption="interior: brick detail" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_brick.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/interior_beams.jpg" data-toggle="lightbox" data-caption="interior: beam detail" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_beams.jpg" class="img-fluid"></div>
-          </a>
-          
-          <a href="/images/photog/2017_church_condos/interior_cross.jpg" data-toggle="lightbox" data-caption="interior: a cross" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_cross.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/interior_exposed.jpg" data-toggle="lightbox" data-caption="interior: exposed" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_exposed.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/interior_glass.jpg" data-toggle="lightbox" data-caption="interior: stained glass" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_glass.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2017_church_condos/interior_hall.jpg" data-toggle="lightbox" data-caption="interior: frames" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_hall.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2017_church_condos/roof_detail_truss.jpg" data-toggle="lightbox" data-caption="roof truss 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/roof_detail_truss.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/roof_victims.jpg" data-toggle="lightbox" data-caption="roof graffiti" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/roof_victims.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/roof_overhead_truss.jpg" data-toggle="lightbox" data-caption="roof truss 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/roof_overhead_truss.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2017_church_condos/roof_neighbourhood.jpg" data-toggle="lightbox" data-caption="roof vista" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/roof_neighbourhood.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/full_church.jpg" data-toggle="lightbox" data-caption="landscape view of the church-condo" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/full_church.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/roof_detail_burn.jpg" data-toggle="lightbox" data-caption="roof detail: burn" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/roof_detail_burn.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2017_church_condos/interior_longex_1.jpg" data-toggle="lightbox" data-caption="interior: long exposure" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_longex_1.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2017_church_condos/interior_port.jpg" data-toggle="lightbox" data-caption="interior: port" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2017_church_condos/interior_port.jpg" class="img-fluid"></div>
-          </a>
-          
-
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -109,5 +57,31 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2017_church_condos/";
+    const imageFiles = [
+      { src: "interior_brick.jpg", caption: "interior: brick detail" },
+      { src: "interior_beams.jpg", caption: "interior: beam detail" },
+      { src: "interior_cross.jpg", caption: "interior: a cross" },
+      { src: "interior_exposed.jpg", caption: "interior: exposed" },
+      { src: "interior_glass.jpg", caption: "interior: stained glass" },
+      { src: "interior_hall.jpg", caption: "interior: frames" },
+      { src: "roof_detail_truss.jpg", caption: "roof truss 1" },
+      { src: "roof_victims.jpg", caption: "roof graffiti" },
+      { src: "roof_overhead_truss.jpg", caption: "roof truss 2" },
+      { src: "roof_neighbourhood.jpg", caption: "roof vista" },
+      { src: "full_church.jpg", caption: "landscape view of the church-condo" },
+      { src: "roof_detail_burn.jpg", caption: "roof detail: burn" },
+      { src: "interior_longex_1.jpg", caption: "interior: long exposure" },
+      { src: "interior_port.jpg", caption: "interior: port" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

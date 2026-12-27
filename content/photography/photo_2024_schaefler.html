@@ -58,6 +58,7 @@
 
 
     const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2024_shaefler/";
     const imageFiles = [
       { src: 'IMG_1271.jpg', caption: 'grandfather and grandson' },
       { src: 'IMG_1274.jpg', caption: 'hotel Alpenrose' },
@@ -147,7 +148,7 @@
     ];
 
     gallery.innerHTML = imageFiles.map((image) => {
-      const src = `/images/photog/2024_shaefler/${image.src}`;
+      const src = `${imageDirectory}${image.src}`;
       return `
         <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
           <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>

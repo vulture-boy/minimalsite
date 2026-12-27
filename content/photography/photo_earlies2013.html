@@ -39,50 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2013_early/mtl_archi_soc1.jpg" data-toggle="lightbox" data-caption="Montreal - Architecture Society 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/mtl_archi_soc1.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/mtl_archi_soc2.jpg" data-toggle="lightbox" data-caption="Montreal - Architecture Society 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/mtl_archi_soc2.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/mtl_hotels.jpg" data-toggle="lightbox" data-caption="Montreal - hotels" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/mtl_hotels.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/mtl_bogus_facade.jpg" data-toggle="lightbox" data-caption="Montreal - bogus facade" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/mtl_bogus_facade.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/mtl_fire_eqm.jpg" data-toggle="lightbox" data-caption="Montreal - fire department signage" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/mtl_fire_eqm.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2013_early/nyc_graffiti.jpg" data-toggle="lightbox" data-caption="NYC - graffiti" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/nyc_graffiti.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/nyc_facade.jpg" data-toggle="lightbox" data-caption="NYC - facade" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/nyc_facade.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/nyc_under_highline.jpg" data-toggle="lightbox" data-caption="NYC - beneath the highline" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/nyc_under_highline.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/nyc_escape.jpg" data-toggle="lightbox" data-caption="NYC - fire escape" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/nyc_escape.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2013_early/ott_locks.jpg" data-toggle="lightbox" data-caption="Ottawa - locks" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/ott_locks.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2013_early/ott_sunset.jpg" data-toggle="lightbox" data-caption="Ottawa - sunset and waterfowl" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2013_early/ott_sunset.jpg" class="img-fluid"></div>
-          </a>
-
-
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -97,5 +57,28 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2013_early/";
+    const imageFiles = [
+      { src: "mtl_archi_soc1.jpg", caption: "Montreal - Architecture Society 1" },
+      { src: "mtl_archi_soc2.jpg", caption: "Montreal - Architecture Society 2" },
+      { src: "mtl_hotels.jpg", caption: "Montreal - hotels" },
+      { src: "mtl_bogus_facade.jpg", caption: "Montreal - bogus facade" },
+      { src: "mtl_fire_eqm.jpg", caption: "Montreal - fire department signage" },
+      { src: "nyc_graffiti.jpg", caption: "NYC - graffiti" },
+      { src: "nyc_facade.jpg", caption: "NYC - facade" },
+      { src: "nyc_under_highline.jpg", caption: "NYC - beneath the highline" },
+      { src: "nyc_escape.jpg", caption: "NYC - fire escape" },
+      { src: "ott_locks.jpg", caption: "Ottawa - locks" },
+      { src: "ott_sunset.jpg", caption: "Ottawa - sunset and waterfowl" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

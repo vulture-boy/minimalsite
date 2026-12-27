@@ -39,47 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2015_vancouver_aquarium/blurry_fish.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - blurry fish" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/blurry_fish.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2015_vancouver_aquarium/spotted_rays.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - spotted stingrays" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/spotted_rays.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2015_vancouver_aquarium/ibis.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - ruby ibis" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/ibis.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2015_vancouver_aquarium/small_eels.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - garden eels" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/small_eels.jpg" class="img-fluid"></div>
-          </a>
-
-          <a href="/images/photog/2015_vancouver_aquarium/jelly_mini.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - jellyfish 1 (baby)" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/jelly_mini.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2015_vancouver_aquarium/jelly_pale.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - jellyfish 2 (ghostly)" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/jelly_pale.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2015_vancouver_aquarium/jelly_warm.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - jellyfish 3 (entangled)" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/jelly_warm.jpg" class="img-fluid"></div>
-          </a>
-          
-          <a href="/images/photog/2015_vancouver_aquarium/onthecoral.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - coral life" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/onthecoral.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2015_vancouver_aquarium/silver.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - silver fish" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/silver.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2015_vancouver_aquarium/frog.jpg" data-toggle="lightbox" data-caption="Vancouver Aquarium - dart frog" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2015_vancouver_aquarium/frog.jpg" class="img-fluid"></div>
-          </a>
-          
-          
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -94,5 +57,27 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2015_vancouver_aquarium/";
+    const imageFiles = [
+      { src: "blurry_fish.jpg", caption: "Vancouver Aquarium - blurry fish" },
+      { src: "spotted_rays.jpg", caption: "Vancouver Aquarium - spotted stingrays" },
+      { src: "ibis.jpg", caption: "Vancouver Aquarium - ruby ibis" },
+      { src: "small_eels.jpg", caption: "Vancouver Aquarium - garden eels" },
+      { src: "jelly_mini.jpg", caption: "Vancouver Aquarium - jellyfish 1 (baby)" },
+      { src: "jelly_pale.jpg", caption: "Vancouver Aquarium - jellyfish 2 (ghostly)" },
+      { src: "jelly_warm.jpg", caption: "Vancouver Aquarium - jellyfish 3 (entangled)" },
+      { src: "onthecoral.jpg", caption: "Vancouver Aquarium - coral life" },
+      { src: "silver.jpg", caption: "Vancouver Aquarium - silver fish" },
+      { src: "frog.jpg", caption: "Vancouver Aquarium - dart frog" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

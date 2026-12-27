@@ -39,35 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2016_chicago/canal_wabash.jpg" data-toggle="lightbox" data-caption="canal by Wabash Ave - Chicago, IL" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_chicago/canal_wabash.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_chicago/conservatory.jpg" data-toggle="lightbox" data-caption="conservatory - Chicago, IL" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_chicago/conservatory.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_chicago/cool_pigeon.jpg" data-toggle="lightbox" data-caption="pigeon - Chicago, IL" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_chicago/cool_pigeon.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_chicago/crossing.jpg" data-toggle="lightbox" data-caption="crossing - Chicago, IL" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_chicago/crossing.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_chicago/hightracks.jpg" data-toggle="lightbox" data-caption="high line - Chicago, IL" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_chicago/hightracks.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_chicago/hoops_conservatory.jpg" data-toggle="lightbox" data-caption="hoops - Chicago, IL" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_chicago/hoops_conservatory.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2016_chicago/liftbridge.jpg" data-toggle="lightbox" data-caption="lift bridge - Chicago, IL" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2016_chicago/liftbridge.jpg" class="img-fluid"></div>
-          </a>
-          
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -82,5 +57,24 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2016_chicago/";
+    const imageFiles = [
+      { src: "canal_wabash.jpg", caption: "canal by Wabash Ave - Chicago, IL" },
+      { src: "conservatory.jpg", caption: "conservatory - Chicago, IL" },
+      { src: "cool_pigeon.jpg", caption: "pigeon - Chicago, IL" },
+      { src: "crossing.jpg", caption: "crossing - Chicago, IL" },
+      { src: "hightracks.jpg", caption: "high line - Chicago, IL" },
+      { src: "hoops_conservatory.jpg", caption: "hoops - Chicago, IL" },
+      { src: "liftbridge.jpg", caption: "lift bridge - Chicago, IL" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

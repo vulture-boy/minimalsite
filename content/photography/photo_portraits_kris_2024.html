@@ -39,62 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2024_kris/IMG_8763.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8763.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8768.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8768.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8772.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8772.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8795.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8795.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8804-2.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8804-2.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8807.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8807.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8824.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8824.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8832.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8832.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8834.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8834.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8838.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8838.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8852.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8852.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8853.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8853.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8855.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8855.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8856.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8856.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8857.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8857.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2024_kris/IMG_8860.jpg" data-toggle="lightbox" data-caption="The Annex, Toronto, ON" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2024_kris/IMG_8860.jpg" class="img-fluid"></div>
-          </a>
-          
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -109,5 +57,33 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2024_kris/";
+    const imageFiles = [
+      { src: "IMG_8763.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8768.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8772.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8795.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8804-2.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8807.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8824.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8832.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8834.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8838.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8852.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8853.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8855.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8856.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8857.jpg", caption: "The Annex, Toronto, ON" },
+      { src: "IMG_8860.jpg", caption: "The Annex, Toronto, ON" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

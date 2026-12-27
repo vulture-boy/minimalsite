@@ -39,46 +39,10 @@
         </div>
 
         <!--Content-->
-        <div class="row justify-content-center">
-
+        <div class="col-12">
           <hr>
-
-          <!--PAGE CONTENT HERE-->
-          <a href="/images/photog/2022_parkdale/astro_1.jpg" data-toggle="lightbox" data-caption="Astrolope 1" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_parkdale/astro_1.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_parkdale/astro_2.jpg" data-toggle="lightbox" data-caption="Astrolope 2" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_parkdale/astro_2.jpg" class="img-fluid"></div>
-          </a>
-          <a href="/images/photog/2022_parkdale/astro_3.jpg" data-toggle="lightbox" data-caption="Astrolope 3" data-gallery="base-gallery" class="col-md-4">
-            <div class="thumb-img"><img src="/images/photog/2022_parkdale/astro_3.jpg" class="img-fluid"></div>
-          </a>
-            <a href="/images/photog/2022_parkdale/ab_1.jpg" data-toggle="lightbox" data-caption="Assassin Bug 1" data-gallery="base-gallery" class="col-md-4">
-                <div class="thumb-img"><img src="/images/photog/2022_parkdale/ab_1.jpg" class="img-fluid"></div>
-            </a>
-            <a href="/images/photog/2022_parkdale/ab_2.jpg" data-toggle="lightbox" data-caption="Assassin Bug 2" data-gallery="base-gallery" class="col-md-4">
-              <div class="thumb-img"><img src="/images/photog/2022_parkdale/ab_2.jpg" class="img-fluid"></div>
-            </a>
-            <a href="/images/photog/2022_parkdale/abx_1.jpg" data-toggle="lightbox" data-caption="Assassin Bug x DeLish 1" data-gallery="base-gallery" class="col-md-4">
-              <div class="thumb-img"><img src="/images/photog/2022_parkdale/abx_1.jpg" class="img-fluid"></div>
-            </a>
-            <a href="/images/photog/2022_parkdale/abx_2.jpg" data-toggle="lightbox" data-caption="Assassin Bug x DeLish 2" data-gallery="base-gallery" class="col-md-4">
-              <div class="thumb-img"><img src="/images/photog/2022_parkdale/abx_2.jpg" class="img-fluid"></div>
-            </a>
-            <a href="/images/photog/2022_parkdale/cr_1.jpg" data-toggle="lightbox" data-caption="Test Their Logik 1 - Anansi" data-gallery="base-gallery" class="col-md-4">
-              <div class="thumb-img"><img src="/images/photog/2022_parkdale/cr_1.jpg" class="img-fluid"></div>
-            </a>
-            <a href="/images/photog/2022_parkdale/cr_2.jpg" data-toggle="lightbox" data-caption="Test Their Logic 2 - Cee Reality" data-gallery="base-gallery" class="col-md-4">
-              <div class="thumb-img"><img src="/images/photog/2022_parkdale/cr_2.jpg" class="img-fluid"></div>
-            </a>
-            <a href="/images/photog/2022_parkdale/reed_1.jpg" data-toggle="lightbox" data-caption="Lee Reed 1" data-gallery="base-gallery" class="col-md-4">
-              <div class="thumb-img"><img src="/images/photog/2022_parkdale/reed_1.jpg" class="img-fluid"></div>
-            </a>
-            <a href="/images/photog/2022_parkdale/reed_2.jpg" data-toggle="lightbox" data-caption="Lee Reed 2" data-gallery="base-gallery" class="col-md-4">
-              <div class="thumb-img"><img src="/images/photog/2022_parkdale/reed_2.jpg" class="img-fluid"></div>
-            </a>
-        <br>
-        <hr>
+          <div id="gallery" class="row justify-content-center"></div>
+          <hr>
         </div>
       </div>
     </div>
@@ -93,5 +57,28 @@
   </html>
 
       <script>
+    const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2022_parkdale/";
+    const imageFiles = [
+      { src: "astro_1.jpg", caption: "Astrolope 1" },
+      { src: "astro_2.jpg", caption: "Astrolope 2" },
+      { src: "astro_3.jpg", caption: "Astrolope 3" },
+      { src: "ab_1.jpg", caption: "Assassin Bug 1" },
+      { src: "ab_2.jpg", caption: "Assassin Bug 2" },
+      { src: "abx_1.jpg", caption: "Assassin Bug x DeLish 1" },
+      { src: "abx_2.jpg", caption: "Assassin Bug x DeLish 2" },
+      { src: "cr_1.jpg", caption: "Test Their Logik 1 - Anansi" },
+      { src: "cr_2.jpg", caption: "Test Their Logic 2 - Cee Reality" },
+      { src: "reed_1.jpg", caption: "Lee Reed 1" },
+      { src: "reed_2.jpg", caption: "Lee Reed 2" }
+    ];
+
+    gallery.innerHTML = imageFiles.map((image) => {
+      const src = `${imageDirectory}${image.src}`;
+      return `
+        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
+          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
+        </a>`;
+    }).join('');
     includeHTML();
     </script>

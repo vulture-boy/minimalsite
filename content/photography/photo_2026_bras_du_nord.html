@@ -57,6 +57,7 @@
 
 
     const gallery = document.getElementById('gallery');
+    const imageDirectory = "/images/photog/2026_bras_du_nord/";
     const imageFiles = [
       { src: 'IMG_9178.jpg', caption: 'root carpet' },
       { src: 'IMG_9179.jpg', caption: 'shade over mountain maple' },
@@ -73,7 +74,7 @@
     ];
 
     gallery.innerHTML = imageFiles.map((image) => {
-      const src = `/images/photog/2026_bras_du_nord/${image.src}`;
+      const src = `${imageDirectory}${image.src}`;
       return `
         <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
           <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
