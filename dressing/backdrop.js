@@ -50,7 +50,51 @@ By Tyson Moll (2021)
 
     /// Toggles the mouse effect on each click
     var mouseBool = false;
-    function mousePressed() {mouseBool = !mouseBool;}
+    var effectNodes = [];
+    var nodeLifetime = 10000;
+    var lastNodeX = -1;
+    var lastNodeY = -1;
+
+    function mouseReleased() {
+        mouseBool = !mouseBool;
+        lastNodeX = -1;
+        lastNodeY = -1;
+        lastNodeX = -1;
+        lastNodeY = -1;
+    }
+
+    function mouseDragged() {
+        RecordNodeAtMouse();
+    }
+
+    function RecordNodeAtMouse() {
+        var x = floor(mouseX);
+        var y = floor(mouseY);
+        if (x < 0 || x >= numCells[0] || y < 0 || y >= numCells[1]) {
+            lastNodeX = -1;
+            lastNodeY = -1;
+            return;
+        }
+        if (x === lastNodeX && y === lastNodeY) {return;}
+
+        lastNodeX = x;
+        lastNodeY = y;
+        for (var i = 0; i < effectNodes.length; i++) {
+            var node = effectNodes[i];
+            if (node.x === x && node.y === y) {
+                node.effect = mouseBool;
+                node.expiresAt = millis() + nodeLifetime;
+                return;
+            }
+        }
+
+        effectNodes.push({
+            x: x,
+            y: y,
+            effect: mouseBool,
+            expiresAt: millis() + nodeLifetime
+        });
+    }
 
     /// Setup for Canvas elements
     function CanvasPrep() {
@@ -88,6 +132,7 @@ By Tyson Moll (2021)
 
         RunActions();
         MouseHover();
+        ApplyNodes();
         Visualize();
     }
 }
@@ -155,6 +200,19 @@ By Tyson Moll (2021)
             } else {
                 cells[bufferActive][i][j] = 0;
             } 
+        }
+    }
+
+    function ApplyNodes() {
+        var now = millis();
+        for (var i = 0; i < effectNodes.length;) {
+            var node = effectNodes[i];
+            if (now >= node.expiresAt) {
+                effectNodes.splice(i, 1);
+                continue;
+            }
+            cells[bufferActive][node.x][node.y] = node.effect ? 1 : 0;
+            i++;
         }
     }
 
