@@ -21,9 +21,10 @@ By Tyson Moll (2021)
 // Canvas Properties
 {
     var extents = [0,0]; // Determines the size of the canvas
+    var backdropCanvas;
     var autoRun = true; // Whether to automatically advance the cycle
     var autoRunTime = 0; // Last recorded cycle end time
-    var fr = 15; // Frame rate
+    var fr = 30; // Frame rate
     var autoRunTimeMax = 60;
 }
 
@@ -47,21 +48,30 @@ By Tyson Moll (2021)
         }
     }
 
-    /// Simple Boolean driven by mouse state
+    /// Toggles the mouse effect on each click
     var mouseBool = false;
-    function mousePressed() {mouseBool = true;}
-    function mouseReleased() {mouseBool = false;}
+    function mousePressed() {mouseBool = !mouseBool;}
 
     /// Setup for Canvas elements
     function CanvasPrep() {
         extents[0] = windowWidth; 
         extents[1] = windowHeight;
-        var cnv = createCanvas(extents[0], extents[1]);
-        cnv.parent('blurBackground')
-        cnv.position(0, 0);
+        numCells[0] = floor(extents[0] / cellSize);
+        numCells[1] = floor(extents[1] / cellSize);
+        pixelDensity(1);
+        backdropCanvas = createCanvas(numCells[0], numCells[1]);
+        backdropCanvas.parent('blurBackground');
+        backdropCanvas.position(0, 0);
+        backdropCanvas.elt.style.imageRendering = 'pixelated';
+        ScaleCanvas();
         frameRate(fr);
         document.addEventListener('visibilitychange', handleVisibilityChange);
         if (document.hidden) {noLoop();}
+    }
+
+    function ScaleCanvas() {
+        backdropCanvas.elt.style.width = extents[0] + 'px';
+        backdropCanvas.elt.style.height = extents[1] + 'px';
     }
 
     /// Initialization of canvas elements
@@ -134,9 +144,9 @@ By Tyson Moll (2021)
     /// Mouse Press: inverts a cell at the clicked location
     function MouseHover() {
 
-        // Find cell position relative to mouse
-        var i = floor((mouseX / windowWidth) * numCells[0]);
-        var j = floor((mouseY / windowHeight) * numCells[1]);
+        // p5 reports mouse coordinates in the scaled canvas's grid units
+        var i = floor(mouseX);
+        var j = floor(mouseY);
 
         // Confirm Cell is within space
         if (i >= 0 && i < numCells[0] && j >= 0 && j < numCells[1]) {
@@ -185,21 +195,13 @@ By Tyson Moll (2021)
 
     /// Draws the cell status to the screen
     function Visualize() {
+        clear();
+        noStroke();
+
         for (var i=0; i<numCells[0]; i++) {
             for (var j=0; j<numCells[1]; j++) {
-            
-                var m = i; var n = j; // Substitution values
-
-                // Clear Region
-                erase();
-                DrawCell(color(255,255,255), m, n);
-                noErase();
-
-                // Draw new cell
-                noStroke();
-                var c = color(0,0,0);
-                c = lerpColor(deadColor, liveColor, cells[bufferActive][m][n])
-                DrawCell(c, m, n);
+                var c = lerpColor(deadColor, liveColor, cells[bufferActive][i][j]);
+                DrawCell(c, i, j);
             }
         }
     }
@@ -210,11 +212,11 @@ By Tyson Moll (2021)
         switch (shape) {
             case 0:
             default:
-                square(round(i * cellSize), round(j *cellSize), cellSize)
+                square(i, j, 1)
             break;
 
             case 1: // Circle
-                ellipse(round(i * cellSize), round(j *cellSize), cellSize*1.3)
+                ellipse(i, j, 1.3)
             break;
         }
     }
@@ -226,8 +228,9 @@ By Tyson Moll (2021)
     function windowResized() {
         extents[0] = windowWidth;
         extents[1] = windowHeight;
-        resizeCanvas(extents[0], extents[1]);
         CopyCellsToNewArraySize();
+        resizeCanvas(numCells[0], numCells[1]);
+        ScaleCanvas();
     }
 
     function CopyCellsToNewArraySize() {
