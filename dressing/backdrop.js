@@ -50,6 +50,8 @@ By Tyson Moll (2021)
 
     /// Toggles the mouse effect on each click
     var mouseBool = false;
+    var effectHueShift = Math.random() * 360;
+    var lastHueShiftAt = 0;
     var effectNodes = [];
     var nodeLifetime = 10000;
     var lastNodeX = -1;
@@ -61,6 +63,8 @@ By Tyson Moll (2021)
 
     function mouseReleased() {
         mouseBool = !mouseBool;
+        effectHueShift = (effectHueShift + 5) % 360;
+        ApplyHueShift();
         lastNodeX = -1;
         lastNodeY = -1;
         lastNodeX = -1;
@@ -111,6 +115,8 @@ By Tyson Moll (2021)
         backdropCanvas.parent('blurBackground');
         backdropCanvas.position(0, 0);
         backdropCanvas.elt.style.imageRendering = 'pixelated';
+        lastHueShiftAt = millis();
+        ApplyHueShift();
         ScaleCanvas();
         frameRate(fr);
         document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -171,10 +177,27 @@ By Tyson Moll (2021)
 
         if (!autoRun) {return} // Functionality for pausing
 
+        var now = millis();
+        var hueSteps = Math.floor((now - lastHueShiftAt) / 4000);
+        if (hueSteps > 0) {
+            effectHueShift = (effectHueShift + hueSteps) % 360;
+            lastHueShiftAt += hueSteps * 4000;
+            ApplyHueShift();
+        }
+
         RunActions();
-        MouseHover();
-        ApplyNodes();
+        if (mouseIsPressed) {
+            MouseHover();
+            ApplyNodes();
+        } else {
+            ApplyNodes();
+            MouseHover();
+        }
         Visualize();
+    }
+
+    function ApplyHueShift() {
+        backdropCanvas.elt.style.filter = "hue-rotate(" + effectHueShift + "deg)";
     }
 }
 
