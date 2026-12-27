@@ -55,6 +55,10 @@ By Tyson Moll (2021)
     var lastNodeX = -1;
     var lastNodeY = -1;
 
+    function mousePressed() {
+        RecordNodeAtMouse();
+    }
+
     function mouseReleased() {
         mouseBool = !mouseBool;
         lastNodeX = -1;
@@ -111,6 +115,43 @@ By Tyson Moll (2021)
         frameRate(fr);
         document.addEventListener('visibilitychange', handleVisibilityChange);
         if (document.hidden) {noLoop();}
+        SetupTextSelection();
+    }
+
+    function IsTextRegionAtPoint(x, y) {
+        var position = null;
+        if (document.caretPositionFromPoint) {
+            position = document.caretPositionFromPoint(x, y);
+        } else if (document.caretRangeFromPoint) {
+            position = document.caretRangeFromPoint(x, y);
+        }
+        var node = position && (position.offsetNode || position.startContainer);
+        return node && node.nodeType === Node.TEXT_NODE;
+    }
+
+    function SetupTextSelection() {
+        var startedInText = null;
+        document.addEventListener('mousedown', function (event) {
+            if (event.button !== 0) {return;}
+
+            var target = event.target;
+            var editable = target instanceof Element &&
+                target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
+            startedInText = !!editable || IsTextRegionAtPoint(event.clientX, event.clientY);
+            if (!startedInText) {
+                var selection = window.getSelection();
+                if (selection) {selection.removeAllRanges();}
+            }
+        }, true);
+        document.addEventListener('selectstart', function (event) {
+            if (startedInText === false) {event.preventDefault();}
+        }, true);
+        document.addEventListener('mouseup', function (event) {
+            if (event.button === 0) {startedInText = null;}
+        }, true);
+        window.addEventListener('blur', function () {
+            startedInText = null;
+        });
     }
 
     function ScaleCanvas() {
