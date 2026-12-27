@@ -39,6 +39,14 @@ By Tyson Moll (2021)
         UpdateAll(); // Runs all Update scripts
     }
 
+    function handleVisibilityChange() {
+        if (document.hidden) {
+            noLoop();
+        } else {
+            loop();
+        }
+    }
+
     /// Simple Boolean driven by mouse state
     var mouseBool = false;
     function mousePressed() {mouseBool = true;}
@@ -51,7 +59,9 @@ By Tyson Moll (2021)
         var cnv = createCanvas(extents[0], extents[1]);
         cnv.parent('blurBackground')
         cnv.position(0, 0);
-        frameRate(fr)
+        frameRate(fr);
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        if (document.hidden) {noLoop();}
     }
 
     /// Initialization of canvas elements
@@ -166,22 +176,10 @@ By Tyson Moll (2021)
                     if (mouseBool) {inc = -0.002;}
                     var dispVal = lerp(cells[bufferActive][i][j], blurVal, ratio);
 
-                    // Apply change to inactive buffer
-                    SwapBuffer();
                     cells[bufferActive][i][j] = Math.min(dispVal + inc, 1);
-                    SwapBuffer();
                 }
             }
         }
-
-        // Use new buffer 
-        SwapBuffer();
-    }
-
-    /// Swaps between active display buffer 2D array (0/1 used for convenience)
-    function SwapBuffer() {
-        // Swap Active Buffer
-        (bufferActive == 0) ? 1 : 0
     }
 
 
