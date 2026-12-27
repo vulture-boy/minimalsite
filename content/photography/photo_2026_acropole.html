@@ -41,7 +41,49 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2026_acropole/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "IMG_9319.jpg", "caption": "bitter bolete"},
+              {"src": "IMG_9351.jpg", "caption": "stone rimmed trail"},
+              {"src": "IMG_9355-Pano.jpg", "caption": "glacier-hewn stones and moss"},
+              {"src": "IMG_9371.jpg", "caption": "peeking over evergreens"},
+              {"src": "IMG_9373-Pano.jpg", "caption": "unusual birches"},
+              {"src": "IMG_9376.jpg", "caption": "shadowy birches"},
+              {"src": "IMG_9450-Pano.jpg", "caption": "first breath above the trees"},
+              {"src": "IMG_9475.jpg", "caption": "balded summit"},
+              {"src": "IMG_9478-Pano.jpg", "caption": "stone plate on the second summit"},
+              {"src": "IMG_9485-Pano.jpg", "caption": "rest and sightlines"},
+              {"src": "IMG_9486.jpg", "caption": "the trail along the ridge 1"},
+              {"src": "IMG_9495.jpg", "caption": "the trail along the ridge 2"},
+              {"src": "IMG_9496-Pano.jpg", "caption": "mossen stones and low flora against the misty Laurentians"},
+              {"src": "IMG_9512.jpg", "caption": "mossy outcropping"},
+              {"src": "IMG_9515-Pano.jpg", "caption": "high altitude lakes under cloud shadows"},
+              {"src": "IMG_9566.jpg", "caption": "character of the cliffside"},
+              {"src": "IMG_9572.jpg", "caption": "bog bilberry macro"},
+              {"src": "IMG_9574.jpg", "caption": "fir macro"},
+              {"src": "IMG_9582.jpg", "caption": "glacier residuals"},
+              {"src": "IMG_9585.jpg", "caption": "bog labrador tea macro"},
+              {"src": "IMG_9587.jpg", "caption": "crescent map lichen on mineral outcropping"},
+              {"src": "IMG_9595.jpg", "caption": "flowering bog labrador tea among bog bilberry"},
+              {"src": "IMG_9600.jpg", "caption": "wind-exposed evergreens"},
+              {"src": "IMG_9607.jpg", "caption": "green alder macro"},
+              {"src": "IMG_9620.jpg", "caption": "boulder row with smaller cubic boulder"},
+              {"src": "IMG_9641.jpg", "caption": "intermediate bellflower"},
+              {"src": "IMG_9649.jpg", "caption": "canadian bunchberry"},
+              {"src": "IMG_9667.jpg", "caption": "at the campsite"},
+              {"src": "IMG_9668.jpg", "caption": "Barrage des \u0026Eacute;rables"},
+              {"src": "IMG_9688.jpg", "caption": "view beneath the three summits"},
+              {"src": "IMG_9693.jpg", "caption": "pretty sweet cliff face across the water"},
+              {"src": "IMG_9694.jpg", "caption": "rounded mountainface"},
+              {"src": "IMG_9695.jpg", "caption": "green river to Malbaie"},
+              {"src": "IMG_9713.jpg", "caption": "dark shadow on the mountain"},
+              {"src": "IMG_9738.jpg", "caption": "chiseled ridges"},
+              {"src": "IMG_9756.jpg", "caption": "soar"},
+              {"src": "IMG_9767.jpg", "caption": "in Hautes-Gorges-de-la-Rivi\u0026egrave;re-Malbaie"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -54,57 +96,6 @@
   </html>
 
       <script>
-
-
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2026_acropole/";
-    const imageFiles = [
-      { src: 'IMG_9319.jpg', caption: 'bitter bolete' },
-      { src: 'IMG_9351.jpg', caption: 'stone rimmed trail' },
-      { src: 'IMG_9355-Pano.jpg', caption: 'glacier-hewn stones and moss' },
-      { src: 'IMG_9371.jpg', caption: 'peeking over evergreens' },
-      { src: 'IMG_9373-Pano.jpg', caption: 'unusual birches' },
-      { src: 'IMG_9376.jpg', caption: 'shadowy birches' },
-      { src: 'IMG_9450-Pano.jpg', caption: 'first breath above the trees' },
-      { src: 'IMG_9475.jpg', caption: 'balded summit' },
-      { src: 'IMG_9478-Pano.jpg', caption: 'stone plate on the second summit' },
-      { src: 'IMG_9485-Pano.jpg', caption: 'rest and sightlines' },
-      { src: 'IMG_9486.jpg', caption: 'the trail along the ridge 1' },
-      { src: 'IMG_9495.jpg', caption: 'the trail along the ridge 2' },
-      { src: 'IMG_9496-Pano.jpg', caption: 'mossen stones and low flora against the misty Laurentians' },
-      { src: 'IMG_9512.jpg', caption: 'mossy outcropping' },
-      { src: 'IMG_9515-Pano.jpg', caption: 'high altitude lakes under cloud shadows' },
-      { src: 'IMG_9566.jpg', caption: 'character of the cliffside' },
-      { src: 'IMG_9572.jpg', caption: 'bog bilberry macro' },
-      { src: 'IMG_9574.jpg', caption: 'fir macro' },
-      { src: 'IMG_9582.jpg', caption: 'glacier residuals' },
-      { src: 'IMG_9585.jpg', caption: 'bog labrador tea macro' },
-      { src: 'IMG_9587.jpg', caption: 'crescent map lichen on mineral outcropping' },
-      { src: 'IMG_9595.jpg', caption: 'flowering bog labrador tea among bog bilberry' },
-      { src: 'IMG_9600.jpg', caption: 'wind-exposed evergreens' },
-      { src: 'IMG_9607.jpg', caption: 'green alder macro' },
-      { src: 'IMG_9620.jpg', caption: 'boulder row with smaller cubic boulder' },
-      { src: 'IMG_9641.jpg', caption: 'intermediate bellflower' },
-      { src: 'IMG_9649.jpg', caption: 'canadian bunchberry' },
-      { src: 'IMG_9667.jpg', caption: 'at the campsite' },
-      { src: 'IMG_9668.jpg', caption: 'Barrage des &Eacute;rables' },
-      { src: 'IMG_9688.jpg', caption: 'view beneath the three summits' },
-      { src: 'IMG_9693.jpg', caption: 'pretty sweet cliff face across the water' },
-      { src: 'IMG_9694.jpg', caption: 'rounded mountainface' },
-      { src: 'IMG_9695.jpg', caption: 'green river to Malbaie' },
-      { src: 'IMG_9713.jpg', caption: 'dark shadow on the mountain' },
-      { src: 'IMG_9738.jpg', caption: 'chiseled ridges' },
-      { src: 'IMG_9756.jpg', caption: 'soar' },
-      { src: 'IMG_9767.jpg', caption: 'in Hautes-Gorges-de-la-Rivi&egrave;re-Malbaie' },
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>
 

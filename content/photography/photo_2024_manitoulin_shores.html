@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.js"></script>
+    <script src="/dressing/backdrop_min.js"></script>
+    <div id="blurBackground" class="jumbotron"></div>
+
+  <head>
+    <script src="/dressing/htmlInclude.js"></script>
+    <div w3-include-html="/common/header.html"></div>
+
+    <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+  <link rel="stylesheet" href="/dressing/style.css">
+  <link href="/dressing/sidebars.css" rel="stylesheet">
+
+    <title>Tyson Moll - Manitoulin Shores 2024</title>
+  </head>
+
+  <body>
+    <div class="container">
+
+      <!--Body-->
+      <div class="row">
+
+        <!--Menu-->
+        <div class="col-sm-3">
+          <div w3-include-html="/common/menubar.html"></div>
+        </div>
+
+        <div class="col">
+            <div id="galleryDescriptorHeader">
+                <h1>MANITOULIN SHORES, 2024</h1>
+                <h3>South Baymouth and Providence Beach</h3>
+                <p>The port of South Baymouth, featuring some closeups of dune and shoreline fauna.</p>
+            </div>
+
+        </div>
+
+        <!--Content-->
+        <div class="col-12">
+          <hr>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2024_manitoulin_shores/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "baymouth_boat.jpg", "caption": "South Baymouth - Port Boat"},
+              {"src": "baymouth_fishing_boat.jpg", "caption": "South Baymouth - Fishing Boat"},
+              {"src": "baymouth_floodplain_1.jpg", "caption": "South Baymouth - Floodplain 1"},
+              {"src": "baymouth_floodplain_2.jpg", "caption": "South Baymouth - Floodplain 2"},
+              {"src": "baymouth_flow.jpg", "caption": "South Baymouth - Inflow"},
+              {"src": "baymouth_js2.jpg", "caption": "South Baymouth - JS2"},
+              {"src": "baymouth_motor_lodge.jpg", "caption": "South Baymouth - Huron Motor Lodge"},
+              {"src": "baymouth_tansy.jpg", "caption": "South Baymouth - Wild Tansy"},
+              {"src": "baymouth_water.jpg", "caption": "South Baymouth - Water"},
+              {"src": "baymouth_water_st.jpg", "caption": "South Baymouth - Water Street"},
+              {"src": "bittersweet_nightshade.jpg", "caption": "South Baymouth - Bittersweet Nightshade"},
+              {"src": "burst_1.jpg", "caption": "South Baymouth - Dry Flower 1"},
+              {"src": "burst_2.jpg", "caption": "South Baymouth - Dry Flower 2"},
+              {"src": "false_hornet.jpg", "caption": "South Baymouth - Hoverfly"},
+              {"src": "porous_rock.jpg", "caption": "South Baymouth - Porous Rock"},
+              {"src": "water_smartweed_1.jpg", "caption": "South Baymouth - Water Smartweed 1"},
+              {"src": "water_smartweed_2.jpg", "caption": "South Baymouth - Water Smartweed 2"},
+              {"src": "milkweed_1.jpg", "caption": "Providence Bay - Milkweed 1"},
+              {"src": "milkweed_2.jpg", "caption": "Providence Bay - Milkweed 2"},
+              {"src": "milkweed_3.jpg", "caption": "Providence Bay - Milkweed 3"},
+              {"src": "milkweed_ant.jpg", "caption": "Providence Bay - Milkweed 4"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
+          <hr>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <!--Lightbox Support-->
+  <script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
+
+  <!--Footer-->
+    <div w3-include-html="/common/footer.html"></div>
+
+  </html>
+
+      <script>
+    includeHTML();
+    </script>

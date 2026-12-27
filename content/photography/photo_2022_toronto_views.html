@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/dressing/style.css">
   <link href="/dressing/sidebars.css" rel="stylesheet">
 
-    <title>Tyson Moll - Views of Toronto 2017</title>
+    <title>Tyson Moll - Views of Toronto 2022</title>
   </head>
 
   <body>
@@ -31,9 +31,9 @@
 
         <div class="col">
             <div id="galleryDescriptorHeader">
-                <h1>VIEWS OF TORONTO, 2017</h1>
+                <h1>VIEWS OF TORONTO, 2022</h1>
                 <h3>Vistas and architecture in the city of Toronto.</h3>
-                <p>Captured throughout the year from both high and low vantages. Photos of the portlands, local neighbourhoods, and the Mother's Day Blue Jays special.</p>
+                <p>Captured throughout the year from both high and low vantages. A mix of photos from around the Greenwood neighbourhood (where I used to live) and downtown.</p>
             </div>
 
         </div>
@@ -41,7 +41,20 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2022_toronto/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "danforth_toronto.jpg", "caption": "Danforth and Greenwood"},
+              {"src": "suburb_toronto.jpg", "caption": "Suburban Tree"},
+              {"src": "underpass_toronto.jpg", "caption": "Gardiner Underpass"},
+              {"src": "glaze_toronto.jpg", "caption": "Downtown Glazing"},
+              {"src": "fog_toronto_1.jpg", "caption": "Greenwood Fog 1"},
+              {"src": "fog_toronto_2.jpg", "caption": "Greenwood Fog 2"},
+              {"src": "sunset_cream_toronto.jpg", "caption": "Sunset Cream"},
+              {"src": "trainyards_toronto.jpg", "caption": "Greenwood Trainyards"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -57,26 +70,5 @@
   </html>
 
       <script>
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2017_toronto/";
-    const imageFiles = [
-      { src: "portlands_flood.jpg", caption: "Portlands - Flood Basin" },
-      { src: "portlands_generating.jpg", caption: "Portlands - Generating Facility Device" },
-      { src: "portlands_office.jpg", caption: "Portlands - Office Building" },
-      { src: "mothersjays_warmup.jpg", caption: "Mother's Day Jays - Warmup" },
-      { src: "mothersjays_maintenance.jpg", caption: "Mother's Day Jays - Maintenance" },
-      { src: "mothersjays_cn.jpg", caption: "Mother's Day Jays - CN Tower from the Dome" },
-      { src: "mothersjays_batter.jpg", caption: "Mother's Day Jays - At Bat" },
-      { src: "pigeons.jpg", caption: "Dufferin - Pigeons" },
-      { src: "sugar_factory_interior.jpg", caption: "Red Path Sugar Factory - Interior" }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>

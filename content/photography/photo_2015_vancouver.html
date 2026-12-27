@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.js"></script>
+    <script src="/dressing/backdrop_min.js"></script>
+    <div id="blurBackground" class="jumbotron"></div>
+
+  <head>
+    <script src="/dressing/htmlInclude.js"></script>
+    <div w3-include-html="/common/header.html"></div>
+
+    <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+  <link rel="stylesheet" href="/dressing/style.css">
+  <link href="/dressing/sidebars.css" rel="stylesheet">
+
+    <title>Tyson Moll - Vancouver in September 2015</title>
+  </head>
+
+  <body>
+    <div class="container">
+
+      <!--Body-->
+      <div class="row">
+
+        <!--Menu-->
+        <div class="col-sm-3">
+          <div w3-include-html="/common/menubar.html"></div>
+        </div>
+
+        <div class="col">
+            <div id="galleryDescriptorHeader">
+                <h1>Vancouver, September 2015</h1>
+                <h3>Photos around the city shores and hills.</h3>
+                <p>At the final leg of a cross Canada tour, we stopped in Vancouver. I was already marvelled at my first sight of mountains; exploring a city at the base of it all was just as surreal.</p>
+            </div>
+
+        </div>
+
+        <!--Content-->
+        <div class="col-12">
+          <hr>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2015_vancouver/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "01-boardwalk.jpg", "caption": "Vancouver - boardwalk"},
+              {"src": "02-shopdisplay.jpg", "caption": "Vancouver - mannequin display"},
+              {"src": "03-artsfacultyfacade.jpg", "caption": "Vancouver - Emily Carr university facade"},
+              {"src": "04-marina.jpg", "caption": "Vancouver - marina"},
+              {"src": "05-monkeypuzzletree.jpg", "caption": "Vancouver - monkey puzzle tree at the arboretum"},
+              {"src": "06-sunrain.jpg", "caption": "Vancouver - sunrain"},
+              {"src": "07-neonexhibit.jpg", "caption": "Vancouver - neon exhibit"},
+              {"src": "08-seaweed.jpg", "caption": "Vancouver - seaweed"},
+              {"src": "09-shorebyaquarium.jpg", "caption": "Vancouver - shoreline"},
+              {"src": "10-vancouverartgallery.jpg", "caption": "Vancouver - digital art exhibit at the Vancouver Art Gallery"},
+              {"src": "11-capilano.jpg", "caption": "Vancouver - Capilano"},
+              {"src": "12-capilanofish.jpg", "caption": "Vancouver - fish under Capilano"},
+              {"src": "13-grousemtn.jpg", "caption": "Vancouver - Grouse Mountain"},
+              {"src": "14-van_shore.jpg", "caption": "Vancouver - harbor shore"},
+              {"src": "15-amaze_minjun.jpg", "caption": "Vancouver - A-maze-ing Laughter by Yue Minjun"},
+              {"src": "16-bridge.jpg", "caption": "Vancouver - bridge to Stanley Park"},
+              {"src": "17-flight.jpg", "caption": "Vancouver - flight"},
+              {"src": "18-coontower.jpg", "caption": "Vancouver - Stanley Park family"},
+              {"src": "19-spiralmask.jpg", "caption": "Vancouver - mask in spiral exposure, UBC Anthropology Museum"},
+              {"src": "20-ubc_green.jpg", "caption": "Vancouver - UBC Gardens (green)"},
+              {"src": "21-ubc_red.jpg", "caption": "Vancouver - UBC Gardens (red)"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
+          <hr>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <!--Lightbox Support-->
+  <script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>
+
+  <!--Footer-->
+    <div w3-include-html="/common/footer.html"></div>
+
+  </html>
+
+      <script>
+    includeHTML();
+    </script>

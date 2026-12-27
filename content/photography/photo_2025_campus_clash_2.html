@@ -41,7 +41,35 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2025_campus_clash_2/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "IMG_7117.jpg", "caption": "match 1"},
+              {"src": "IMG_7123.jpg", "caption": "doubles set"},
+              {"src": "IMG_7126.jpg", "caption": "match 2"},
+              {"src": "IMG_7127.jpg", "caption": "spectators 1"},
+              {"src": "IMG_7139.jpg", "caption": "spectators 2"},
+              {"src": "IMG_7154.jpg", "caption": "spectators 3"},
+              {"src": "IMG_7169.jpg", "caption": "keyblade"},
+              {"src": "IMG_7175.jpg", "caption": "match 3"},
+              {"src": "IMG_7186.jpg", "caption": "commentary 1"},
+              {"src": "IMG_7209.jpg", "caption": "match 4"},
+              {"src": "IMG_7222.jpg", "caption": "match 5"},
+              {"src": "IMG_7257.jpg", "caption": "commentary 2"},
+              {"src": "IMG_7258.jpg", "caption": "commentary 3"},
+              {"src": "IMG_7266.jpg", "caption": "match 6"},
+              {"src": "IMG_7274.jpg", "caption": "venue"},
+              {"src": "IMG_7279.jpg", "caption": "group 1"},
+              {"src": "IMG_7282.jpg", "caption": "match 7"},
+              {"src": "IMG_7288.jpg", "caption": "tournament organizers"},
+              {"src": "IMG_7333.jpg", "caption": "match 8"},
+              {"src": "IMG_7334.jpg", "caption": "match 9"},
+              {"src": "IMG_7337.jpg", "caption": "match 10"},
+              {"src": "IMG_7374.jpg", "caption": "grou 2"},
+              {"src": "IMG_7386.jpg", "caption": "medals"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -57,40 +85,5 @@
   </html>
 
       <script>
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2025_campus_clash_2/";
-    const imageFiles = [
-      { src: "IMG_7117.jpg", caption: "match 1" },
-      { src: "IMG_7123.jpg", caption: "doubles set" },
-      { src: "IMG_7126.jpg", caption: "match 2" },
-      { src: "IMG_7127.jpg", caption: "spectators 1" },
-      { src: "IMG_7139.jpg", caption: "spectators 2" },
-      { src: "IMG_7154.jpg", caption: "spectators 3" },
-      { src: "IMG_7169.jpg", caption: "keyblade" },
-      { src: "IMG_7175.jpg", caption: "match 3" },
-      { src: "IMG_7186.jpg", caption: "commentary 1" },
-      { src: "IMG_7209.jpg", caption: "match 4" },
-      { src: "IMG_7222.jpg", caption: "match 5" },
-      { src: "IMG_7257.jpg", caption: "commentary 2" },
-      { src: "IMG_7258.jpg", caption: "commentary 3" },
-      { src: "IMG_7266.jpg", caption: "match 6" },
-      { src: "IMG_7274.jpg", caption: "venue" },
-      { src: "IMG_7279.jpg", caption: "group 1" },
-      { src: "IMG_7282.jpg", caption: "match 7" },
-      { src: "IMG_7288.jpg", caption: "tournament organizers" },
-      { src: "IMG_7333.jpg", caption: "match 8" },
-      { src: "IMG_7334.jpg", caption: "match 9" },
-      { src: "IMG_7337.jpg", caption: "match 10" },
-      { src: "IMG_7374.jpg", caption: "grou 2" },
-      { src: "IMG_7386.jpg", caption: "medals" }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>

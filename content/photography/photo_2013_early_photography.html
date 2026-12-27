@@ -41,7 +41,23 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2013_early/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "mtl_archi_soc1.jpg", "caption": "Montreal - Architecture Society 1"},
+              {"src": "mtl_archi_soc2.jpg", "caption": "Montreal - Architecture Society 2"},
+              {"src": "mtl_hotels.jpg", "caption": "Montreal - hotels"},
+              {"src": "mtl_bogus_facade.jpg", "caption": "Montreal - bogus facade"},
+              {"src": "mtl_fire_eqm.jpg", "caption": "Montreal - fire department signage"},
+              {"src": "nyc_graffiti.jpg", "caption": "NYC - graffiti"},
+              {"src": "nyc_facade.jpg", "caption": "NYC - facade"},
+              {"src": "nyc_under_highline.jpg", "caption": "NYC - beneath the highline"},
+              {"src": "nyc_escape.jpg", "caption": "NYC - fire escape"},
+              {"src": "ott_locks.jpg", "caption": "Ottawa - locks"},
+              {"src": "ott_sunset.jpg", "caption": "Ottawa - sunset and waterfowl"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -57,28 +73,5 @@
   </html>
 
       <script>
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2013_early/";
-    const imageFiles = [
-      { src: "mtl_archi_soc1.jpg", caption: "Montreal - Architecture Society 1" },
-      { src: "mtl_archi_soc2.jpg", caption: "Montreal - Architecture Society 2" },
-      { src: "mtl_hotels.jpg", caption: "Montreal - hotels" },
-      { src: "mtl_bogus_facade.jpg", caption: "Montreal - bogus facade" },
-      { src: "mtl_fire_eqm.jpg", caption: "Montreal - fire department signage" },
-      { src: "nyc_graffiti.jpg", caption: "NYC - graffiti" },
-      { src: "nyc_facade.jpg", caption: "NYC - facade" },
-      { src: "nyc_under_highline.jpg", caption: "NYC - beneath the highline" },
-      { src: "nyc_escape.jpg", caption: "NYC - fire escape" },
-      { src: "ott_locks.jpg", caption: "Ottawa - locks" },
-      { src: "ott_sunset.jpg", caption: "Ottawa - sunset and waterfowl" }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>

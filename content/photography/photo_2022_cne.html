@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/dressing/style.css">
   <link href="/dressing/sidebars.css" rel="stylesheet">
 
-    <title>Tyson Moll - Lake Erie Trip: Chicago 2024</title>
+    <title>Tyson Moll - CNE 2022</title>
   </head>
 
   <body>
@@ -31,9 +31,9 @@
 
         <div class="col">
             <div id="galleryDescriptorHeader">
-                <h1>Lake Erie Trip: Chicago 2024</h1>
-                <h3>Photos in the Windy City</h3>
-                <p>The second portion of my backpack trip around Lake Erie brought me to Chicago. I had the chance to see the Cubs play in their World Series winning year, got my first bite of deep dish pizza and enjoyed the sun as it lit the span of the canal. Here are a selection of my favourite photos from the trip.</p>
+                <h1>CANADIAN NATIONAL EXHIBITION, 2022</h1>
+                <h3>Photos taken around the CNE fairgrounds.</h3>
+                <p>Nighttime circus fare, popcorn lights and color.</p>
             </div>
 
         </div>
@@ -41,7 +41,21 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2022_cne/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "poppancake_cne.jpg", "caption": "popcorn and pancakes"},
+              {"src": "niagarafalls_cne.jpg", "caption": "niagara falls"},
+              {"src": "roastedcorn_cne.jpg", "caption": "roasted corn"},
+              {"src": "wheel_cne.jpg", "caption": "the wheel"},
+              {"src": "whirl_cne.jpg", "caption": "whirl"},
+              {"src": "magenta_flash_cne.jpg", "caption": "magenta flash"},
+              {"src": "oldtimey_cne.jpg", "caption": "Himalaya"},
+              {"src": "crowd_neg_cne.jpg", "caption": "crowd (negative)"},
+              {"src": "daylight_cne.jpg", "caption": "day before the festivities"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -57,24 +71,5 @@
   </html>
 
       <script>
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2016_chicago/";
-    const imageFiles = [
-      { src: "canal_wabash.jpg", caption: "canal by Wabash Ave - Chicago, IL" },
-      { src: "conservatory.jpg", caption: "conservatory - Chicago, IL" },
-      { src: "cool_pigeon.jpg", caption: "pigeon - Chicago, IL" },
-      { src: "crossing.jpg", caption: "crossing - Chicago, IL" },
-      { src: "hightracks.jpg", caption: "high line - Chicago, IL" },
-      { src: "hoops_conservatory.jpg", caption: "hoops - Chicago, IL" },
-      { src: "liftbridge.jpg", caption: "lift bridge - Chicago, IL" }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.js"></script>
+    <script src="/dressing/backdrop_min.js"></script>
+    <div id="blurBackground" class="jumbotron"></div>
+
+  <head>
+    <script src="/dressing/htmlInclude.js"></script>
+    <div w3-include-html="/common/header.html"></div>
+
+    <!-- Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+  <link rel="stylesheet" href="/dressing/style.css">
+  <link href="/dressing/sidebars.css" rel="stylesheet">
+
+    <title>Tyson Moll - Summer in Vienna</title>
+  </head>
+
+  <body>
+    <div class="container">
+
+      <!--Body-->
+      <div class="row">
+
+        <!--Menu-->
+        <div class="col-sm-3">
+          <div w3-include-html="/common/menubar.html"></div>
+        </div>
+
+        <div class="col">
+            <div id="galleryDescriptorHeader">
+                <h1>Summer in Vienna</h1>
+                <h3></h3>
+                <p>Vienna was our last stop on my first tour of Europe. The city felt like a labrynth of ~8-storey apartments, roads weaving under steetcar networks and between ornate facades. It was also very warm for my comfort! Apparently 77% of Canadians have A/C in their households compared to 20% in Europe broadly which we really felt at our bed and breakfast, which felt accented by the urban infrastructure density vs greenspace in the city. The love of football was also on display, with mobile screens displaying the matches day and night to great audiences. We made many stops; we enjoyed the works of Klimt in a gallery within a massive gardened estate, we enjoyed a tour of the Vienna State Opera, and we were relieved to shelter in the temperature-controlled Imperial Crypt! It was a charming experience.</p>
+            </div>
+
+        </div>
+
+        <!--Content-->
+        <div class="col-12">
+          <hr>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2024_vienna/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "IMG_4888.jpg", "caption": "floral store across from the pharmacy"},
+              {"src": "IMG_4886.jpg", "caption": "anker bakery, n2 62"},
+              {"src": "IMG_4881.jpg", "caption": "dotted condo"},
+              {"src": "IMG_4958-Pano.jpg", "caption": "operngasse 23-25"},
+              {"src": "IMG_4896.jpg", "caption": "second hand shop"},
+              {"src": "IMG_4916-Pano.jpg", "caption": "intersection"},
+              {"src": "IMG_4968.jpg", "caption": "schilder corner"},
+              {"src": "IMG_4973.jpg", "caption": "naschmarkt and courier"},
+              {"src": "IMG_4997.jpg", "caption": "marcus antonius by vienna secession building"},
+              {"src": "IMG_5047.jpg", "caption": "turning the bannister at the operahouse"},
+              {"src": "IMG_5048-Pano.jpg", "caption": "operahouse mezzanine"},
+              {"src": "IMG_5099-Pano.jpg", "caption": "longchaise"},
+              {"src": "IMG_5133.jpg", "caption": "imperial crypt: veiled adornment on the empress' sarcophagus"},
+              {"src": "IMG_5140.jpg", "caption": "imperial crypt: maria josepha of bavaria and isabella of parma"},
+              {"src": "IMG_5152.jpg", "caption": "imperial crypt: karl joseph von habsburg"},
+              {"src": "IMG_5043.jpg", "caption": "smokes at the hotel bristol"},
+              {"src": "IMG_5179-Pano.jpg", "caption": "alley to the reformed church"},
+              {"src": "IMG_5182-Pano.jpg", "caption": "alte kunst \u0026 militaria"},
+              {"src": "IMG_5194.jpg", "caption": "balconies"},
+              {"src": "IMG_5257.jpg", "caption": "pallas athene fountain in virgo-monochrome"},
+              {"src": "IMG_5331.jpg", "caption": "vans"},
+              {"src": "IMG_5345.jpg", "caption": "closures; einbahn"},
+              {"src": "IMG_5383.jpg", "caption": "electric scooter, gelegenheitsschwemme"},
+              {"src": "IMG_5395.jpg", "caption": "streetcar webbing"},
+              {"src": "IMG_5419.jpg", "caption": "patio rainfall"},
+              {"src": "IMG_5425-Pano.jpg", "caption": "basketball or floor hockey"},
+              {"src": "IMG_5433-Pano.jpg", "caption": "pedestrian crossings"},
+              {"src": "IMG_5441.jpg", "caption": "metro"},
+              {"src": "IMG_5444.jpg", "caption": "football, provided by goldberger"},
+              {"src": "IMG_5445.jpg", "caption": "m\u0026ouml;lker steig"},
+              {"src": "IMG_5447.jpg", "caption": "elevated garage"},
+              {"src": "IMG_5475.jpg", "caption": "famous composers"},
+              {"src": "IMG_5497-Pano.jpg", "caption": "hofburg palace"},
+              {"src": "IMG_5528.jpg", "caption": "ampelp\u0026auml;rchen"},
+              {"src": "IMG_5532.jpg", "caption": "schnitzel crosswalk"},
+              {"src": "IMG_5533.jpg", "caption": "delivery at nighttime"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
+          <hr>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <!--Footer-->
+    <div w3-include-html="/common/footer.html"></div>
+
+  </html>
+
+      <script>
+    includeHTML();
+    </script>
+
+      <!--Lightbox Support-->
+  <script src="https://cdn.jsdelivr.net/npm/bs5-lightbox@1.8.3/dist/index.bundle.min.js"></script>

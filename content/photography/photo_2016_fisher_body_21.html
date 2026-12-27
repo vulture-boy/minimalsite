@@ -41,7 +41,32 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2016_detroit_fb21/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "flood_bridge.jpg", "caption": "flood beneath the bridge"},
+              {"src": "drainytowers.jpg", "caption": "Hastings St. facility - liquid towers 1"},
+              {"src": "drainytowers_2.jpg", "caption": "Hastings St. facility - liquid towers 2"},
+              {"src": "carseats.jpg", "caption": "Hastings St. facility - carseats and hay within a shipping container"},
+              {"src": "rail_chunks.jpg", "caption": "Hastings St. facility - stripped railroad"},
+              {"src": "north_of.jpg", "caption": "Hastings St. facility - communications tower"},
+              {"src": "lowyard_1.jpg", "caption": "west plant - view of Fisher Body 21"},
+              {"src": "lowyard_2.jpg", "caption": "west plant - like a garden door"},
+              {"src": "lowyard_3.jpg", "caption": "west plant - halls"},
+              {"src": "lowyard_4.jpg", "caption": "west plant - suspended block"},
+              {"src": "lowyard_5.jpg", "caption": "west plant - 'Wah!'"},
+              {"src": "lowyard_6.jpg", "caption": "west plant - fire hose"},
+              {"src": "facade.jpg", "caption": "Fisher Body 21 - north facade"},
+              {"src": "glass_and_stairs.jpg", "caption": "Fisher Body 21 - egress stairs"},
+              {"src": "dark_interior.jpg", "caption": "Fisher Body 21 - dark interior"},
+              {"src": "fb_cats.jpg", "caption": "Fisher Body 21 - cats? rats? (graffiti)"},
+              {"src": "fb_eye.jpg", "caption": "Fisher Body 21 - evil eye (graffiti)"},
+              {"src": "scoot_1.jpg", "caption": "Fisher Body 21 - scooter sessions 1"},
+              {"src": "scoot_2.jpg", "caption": "Fisher Body 21 - scooter sessions 2"},
+              {"src": "vellum_view.jpg", "caption": "Fisher Body 21 - a peek outside"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -57,37 +82,5 @@
   </html>
 
       <script>
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2016_detroit_fb21/";
-    const imageFiles = [
-      { src: "flood_bridge.jpg", caption: "flood beneath the bridge" },
-      { src: "drainytowers.jpg", caption: "Hastings St. facility - liquid towers 1" },
-      { src: "drainytowers_2.jpg", caption: "Hastings St. facility - liquid towers 2" },
-      { src: "carseats.jpg", caption: "Hastings St. facility - carseats and hay within a shipping container" },
-      { src: "rail_chunks.jpg", caption: "Hastings St. facility - stripped railroad" },
-      { src: "north_of.jpg", caption: "Hastings St. facility - communications tower" },
-      { src: "lowyard_1.jpg", caption: "west plant - view of Fisher Body 21" },
-      { src: "lowyard_2.jpg", caption: "west plant - like a garden door" },
-      { src: "lowyard_3.jpg", caption: "west plant - halls" },
-      { src: "lowyard_4.jpg", caption: "west plant - suspended block" },
-      { src: "lowyard_5.jpg", caption: "west plant - 'Wah!'" },
-      { src: "lowyard_6.jpg", caption: "west plant - fire hose" },
-      { src: "facade.jpg", caption: "Fisher Body 21 - north facade" },
-      { src: "glass_and_stairs.jpg", caption: "Fisher Body 21 - egress stairs" },
-      { src: "dark_interior.jpg", caption: "Fisher Body 21 - dark interior" },
-      { src: "fb_cats.jpg", caption: "Fisher Body 21 - cats? rats? (graffiti)" },
-      { src: "fb_eye.jpg", caption: "Fisher Body 21 - evil eye (graffiti)" },
-      { src: "scoot_1.jpg", caption: "Fisher Body 21 - scooter sessions 1" },
-      { src: "scoot_2.jpg", caption: "Fisher Body 21 - scooter sessions 2" },
-      { src: "vellum_view.jpg", caption: "Fisher Body 21 - a peek outside" }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>

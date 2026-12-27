@@ -41,7 +41,29 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2016_detroit_urban/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "als_jewelry_loans.jpg", "caption": "Al's Jewelry \u0026 Loans"},
+              {"src": "corktown_tavern.jpg", "caption": "Corktown Tavern"},
+              {"src": "detroit_castle.jpg", "caption": "Grand Army of the Republic Building"},
+              {"src": "fire_clowns.jpg", "caption": "Fire Dept. Clowns"},
+              {"src": "fox_theatre.jpg", "caption": "Fox Theatre"},
+              {"src": "gaslight_apple.jpg", "caption": "Nick's Gaslight Room"},
+              {"src": "GM_ext.jpg", "caption": "Detroit Renaissance Center, exterior"},
+              {"src": "GM_int.jpg", "caption": "Detroit Renaissance Center, interior"},
+              {"src": "green_trucks.jpg", "caption": "trucks and lawn"},
+              {"src": "marathon_linen.jpg", "caption": "Marathon Linen Supply Co."},
+              {"src": "modern_western.jpg", "caption": "outside town, painted brown"},
+              {"src": "ped_overpass.jpg", "caption": "pedestrian overpass"},
+              {"src": "pink_and_frilly_home.jpg", "caption": "decorative homes"},
+              {"src": "simple_steelbarb.jpg", "caption": "steel barbs"},
+              {"src": "sunset_lights.jpg", "caption": "sunset on traffic lights"},
+              {"src": "three_faces.jpg", "caption": "three faces"},
+              {"src": "triangle_alley.jpg", "caption": "pocket alley"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -57,34 +79,5 @@
   </html>
 
       <script>
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2016_detroit_urban/";
-    const imageFiles = [
-      { src: "als_jewelry_loans.jpg", caption: "Al's Jewelry & Loans" },
-      { src: "corktown_tavern.jpg", caption: "Corktown Tavern" },
-      { src: "detroit_castle.jpg", caption: "Grand Army of the Republic Building" },
-      { src: "fire_clowns.jpg", caption: "Fire Dept. Clowns" },
-      { src: "fox_theatre.jpg", caption: "Fox Theatre" },
-      { src: "gaslight_apple.jpg", caption: "Nick's Gaslight Room" },
-      { src: "GM_ext.jpg", caption: "Detroit Renaissance Center, exterior" },
-      { src: "GM_int.jpg", caption: "Detroit Renaissance Center, interior" },
-      { src: "green_trucks.jpg", caption: "trucks and lawn" },
-      { src: "marathon_linen.jpg", caption: "Marathon Linen Supply Co." },
-      { src: "modern_western.jpg", caption: "outside town, painted brown" },
-      { src: "ped_overpass.jpg", caption: "pedestrian overpass" },
-      { src: "pink_and_frilly_home.jpg", caption: "decorative homes" },
-      { src: "simple_steelbarb.jpg", caption: "steel barbs" },
-      { src: "sunset_lights.jpg", caption: "sunset on traffic lights" },
-      { src: "three_faces.jpg", caption: "three faces" },
-      { src: "triangle_alley.jpg", caption: "pocket alley" }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>

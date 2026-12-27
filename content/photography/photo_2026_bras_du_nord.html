@@ -41,7 +41,24 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2026_bras_du_nord/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "IMG_9178.jpg", "caption": "root carpet"},
+              {"src": "IMG_9179.jpg", "caption": "shade over mountain maple"},
+              {"src": "IMG_9185.jpg", "caption": "papery birch"},
+              {"src": "IMG_9215.jpg", "caption": "gilled mushroom under fern"},
+              {"src": "IMG_9224.jpg", "caption": "algal haircap moss"},
+              {"src": "IMG_9226.jpg", "caption": "canadian bunchberry under spotlight"},
+              {"src": "IMG_9247.jpg", "caption": "orange hawkweed 1"},
+              {"src": "IMG_9248.jpg", "caption": "orange hawkweed 2"},
+              {"src": "IMG_9258.jpg", "caption": "spruce macro"},
+              {"src": "IMG_9268.jpg", "caption": "chocolate tube slime mold"},
+              {"src": "IMG_9296.jpg", "caption": "staggering boulders 1"},
+              {"src": "IMG_9302-Pano.jpg", "caption": "staggering boulders 2"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -54,32 +71,6 @@
   </html>
 
       <script>
-
-
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2026_bras_du_nord/";
-    const imageFiles = [
-      { src: 'IMG_9178.jpg', caption: 'root carpet' },
-      { src: 'IMG_9179.jpg', caption: 'shade over mountain maple' },
-      { src: 'IMG_9185.jpg', caption: 'papery birch' },
-      { src: 'IMG_9215.jpg', caption: 'gilled mushroom under fern' },
-      { src: 'IMG_9224.jpg', caption: 'algal haircap moss' },
-      { src: 'IMG_9226.jpg', caption: 'canadian bunchberry under spotlight' },
-      { src: 'IMG_9247.jpg', caption: 'orange hawkweed 1' },
-      { src: 'IMG_9248.jpg', caption: 'orange hawkweed 2' },
-      { src: 'IMG_9258.jpg', caption: 'spruce macro' },
-      { src: 'IMG_9268.jpg', caption: 'chocolate tube slime mold' },
-      { src: 'IMG_9296.jpg', caption: 'staggering boulders 1' },
-      { src: 'IMG_9302-Pano.jpg', caption: 'staggering boulders 2' }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>
 

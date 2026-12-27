@@ -44,7 +44,26 @@
         <!--Content-->
         <div class="col-12">
           <hr>
-          <div id="gallery" class="row justify-content-center"></div>
+          <div id="gallery" class="row justify-content-center" data-image-directory="/images/photog/2024_fossil_hill/"></div>
+          <script type="application/json" id="gallery-data">
+            [
+              {"src": "dog_2.jpg", "caption": "Fossil Hill - Dog On Trail"},
+              {"src": "rock_shelf_1.jpg", "caption": "Fossil Hill - Rock Shelf 1"},
+              {"src": "dog_1.jpg", "caption": "Fossil Hill - Dog Under Escarpment"},
+              {"src": "common_powderhorn.jpg", "caption": "Fossil Hill - Common Powderhorn Lichen"},
+              {"src": "haircap_moss.jpg", "caption": "Fossil Hill - Haircap Moss"},
+              {"src": "trumpet_lichen_1.jpg", "caption": "Manitoulin Island - Trumpet Lichen 1"},
+              {"src": "trumpet_lichen_2.jpg", "caption": "Manitoulin Island - Trumpet Lichen 2"},
+              {"src": "trumpet_lichen_3.jpg", "caption": "Manitoulin Island - Trumpet Lichen 3"},
+              {"src": "abandoned_truck_1.jpg", "caption": "Fossil Hill - Abandoned Truck 1"},
+              {"src": "abandoned_truck_2.jpg", "caption": "Fossil Hill - Abandoned Truck 2"},
+              {"src": "sandhill_crane_1.jpg", "caption": "Manitoulin Island - Sandhill Cranes 1"},
+              {"src": "sandhill_crane_2.jpg", "caption": "Manitoulin Island - Sandhill Cranes 2"},
+              {"src": "rock_shelf_2.jpg", "caption": "Fossil Hill - Rock Shelf 2"},
+              {"src": "hill_lookout.jpg", "caption": "Fossil Hill - Hill Lookout"}
+            ]
+          </script>
+          <script src="/dressing/photoGallery.js"></script>
           <hr>
         </div>
       </div>
@@ -60,31 +79,5 @@
   </html>
 
       <script>
-    const gallery = document.getElementById('gallery');
-    const imageDirectory = "/images/photog/2024_fossil_hill/";
-    const imageFiles = [
-      { src: "dog_2.jpg", caption: "Fossil Hill - Dog On Trail" },
-      { src: "rock_shelf_1.jpg", caption: "Fossil Hill - Rock Shelf 1" },
-      { src: "dog_1.jpg", caption: "Fossil Hill - Dog Under Escarpment" },
-      { src: "common_powderhorn.jpg", caption: "Fossil Hill - Common Powderhorn Lichen" },
-      { src: "haircap_moss.jpg", caption: "Fossil Hill - Haircap Moss" },
-      { src: "trumpet_lichen_1.jpg", caption: "Manitoulin Island - Trumpet Lichen 1" },
-      { src: "trumpet_lichen_2.jpg", caption: "Manitoulin Island - Trumpet Lichen 2" },
-      { src: "trumpet_lichen_3.jpg", caption: "Manitoulin Island - Trumpet Lichen 3" },
-      { src: "abandoned_truck_1.jpg", caption: "Fossil Hill - Abandoned Truck 1" },
-      { src: "abandoned_truck_2.jpg", caption: "Fossil Hill - Abandoned Truck 2" },
-      { src: "sandhill_crane_1.jpg", caption: "Manitoulin Island - Sandhill Cranes 1" },
-      { src: "sandhill_crane_2.jpg", caption: "Manitoulin Island - Sandhill Cranes 2" },
-      { src: "rock_shelf_2.jpg", caption: "Fossil Hill - Rock Shelf 2" },
-      { src: "hill_lookout.jpg", caption: "Fossil Hill - Hill Lookout" }
-    ];
-
-    gallery.innerHTML = imageFiles.map((image) => {
-      const src = `${imageDirectory}${image.src}`;
-      return `
-        <a href="${src}" data-toggle="lightbox" data-caption="${image.caption}" data-gallery="base-gallery" class="col-md-4 mb-3">
-          <div class="thumb-img"><img src="${src}" class="img-fluid" alt="${image.caption}"></div>
-        </a>`;
-    }).join('');
     includeHTML();
     </script>
