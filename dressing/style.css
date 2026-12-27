@@ -54,3 +54,29 @@ ul {
 a:link, a:visited {
     color: #736d68;
 }
+
+.lightbox .modal-dialog {
+    width: min(96vw, 100rem);
+    max-width: none;
+    margin: 1rem auto;
+}
+
+.lightbox .ratio {
+    height: min(54vw, 56.25rem, calc(100vh - 4rem));
+    height: min(54vw, 56.25rem, calc(100dvh - 4rem));
+}
+
+.lightbox .ratio::before {
+    display: none;
+}
+
+.lightbox .ratio > img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.lightbox .carousel-control-prev,
+.lightbox .carousel-control-next {
+    width: clamp(3rem, 5vw, 4rem);
+}
