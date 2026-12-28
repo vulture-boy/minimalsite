@@ -68,6 +68,11 @@ ul {
     padding-right: 2%;
 }
 
+.r-panel {
+    padding: 1.5rem;
+    background-color: rgba(240, 238, 235, 0.58);
+}
+
 ::selection {
     background: #ffb7b7; /* WebKit/Blink Browsers */
   }
