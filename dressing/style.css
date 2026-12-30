@@ -62,6 +62,11 @@ ul {
     font-family: 'Major Mono Display', monospace;
 }
 
+#externalLinks {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
 #galleryDescriptorHeader {
     text-align: right;
     padding-top: 6%;
