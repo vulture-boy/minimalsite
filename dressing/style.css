@@ -60,6 +60,8 @@ ul {
 
 #menuBar {
     font-family: 'Major Mono Display', monospace;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 #externalLinks {
